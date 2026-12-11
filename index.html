@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Novo Nordisk | E-Health Patient Journey (11/12)</title>
+<meta name="claude:search" content="Interactive patient journey flowchart for a telehealth weight-management model, from entry and self-assessment through doctor video call, e-prescription, pharmacy delivery and follow-up. Click any step for details or play a journey to highlight its path. Laid out like a swimlane process map with three bands, decision diamonds and a detail panel, in Vietnamese and English.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Same visual system as "E-Health New User Flow" (27/10). One 1280x720 canvas scaled to fit.
+   Three bands: before the doctor | doctor & medicine | after the prescription. Detail panel on the right. */
+:root{
+  --bg:#FFFFFF; --surface:#F4F7FD; --ink:#0F172A; --muted:#64748B; --line:#CBD5E1; --wire:#A9B6CB;
+  --blue:#1E49C7; --blue-soft:#E8EEFC; --red:#E46059; --red-soft:#FDECEB;
+  --teal:#0E7C8C; --teal-soft:#E3F5F8; --amber:#B7791F; --amber-soft:#FFF6E5; --amber-ink:#7A4E0E;
+  --band1:rgba(30,73,199,.045); --band1-line:rgba(30,73,199,.35); --band2:rgba(14,124,140,.06); --band2-line:rgba(14,124,140,.4); --band3:rgba(100,116,139,.06); --band3-line:rgba(100,116,139,.4);
+  --on-accent:#FFFFFF; --glow:rgba(143,220,234,.40); --shadow:rgba(30,73,199,.15);
+  --display:"Be Vietnam Pro","Manrope",Arial,sans-serif; --body:"Manrope","Be Vietnam Pro",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1322; --surface:#151D31; --ink:#E6ECF8; --muted:#93A1BC; --line:#2C3754; --wire:#4B5A7C;
+  --blue:#8AA6FF; --blue-soft:#1B2752; --red:#FF8078; --red-soft:#3B1D21;
+  --teal:#56CBDB; --teal-soft:#0F2E36; --amber:#E5AA4E; --amber-soft:#2E2415; --amber-ink:#F2CD8E;
+  --band1:rgba(138,166,255,.06); --band1-line:rgba(138,166,255,.35); --band2:rgba(86,203,219,.06); --band2-line:rgba(86,203,219,.35); --band3:rgba(147,161,188,.06); --band3-line:rgba(147,161,188,.35);
+  --on-accent:#0D1322; --glow:rgba(86,203,219,.12); --shadow:rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1322; --surface:#151D31; --ink:#E6ECF8; --muted:#93A1BC; --line:#2C3754; --wire:#4B5A7C;
+  --blue:#8AA6FF; --blue-soft:#1B2752; --red:#FF8078; --red-soft:#3B1D21;
+  --teal:#56CBDB; --teal-soft:#0F2E36; --amber:#E5AA4E; --amber-soft:#2E2415; --amber-ink:#F2CD8E;
+  --band1:rgba(138,166,255,.06); --band1-line:rgba(138,166,255,.35); --band2:rgba(86,203,219,.06); --band2-line:rgba(86,203,219,.35); --band3:rgba(147,161,188,.06); --band3-line:rgba(147,161,188,.35);
+  --on-accent:#0D1322; --glow:rgba(86,203,219,.12); --shadow:rgba(0,0,0,.4); color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;background:var(--bg);margin:0}
+body{box-sizing:border-box;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font:14px var(--body);color:var(--ink);overflow:hidden}
+.viewport{width:100%;height:100%;position:relative}
+.stage{width:1280px;height:720px;transform-origin:top left;position:absolute;top:0;left:0;background:var(--bg);overflow:hidden}
+.top,.flow,.bot{position:absolute;width:1280px;left:0}
+.top{top:0;height:100px}
+.flow{top:0;height:720px;pointer-events:none}
+.flow>*{pointer-events:auto}
+.flow svg.wires{pointer-events:none}
+.bot{bottom:0;height:44px}
+header{position:absolute;left:40px;top:14px;width:560px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.15;margin:6px 0 0}
+.narr{position:absolute;left:40px;top:78px;width:930px;font-size:12px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.narr strong{color:var(--red)}
+.controls{position:absolute;right:36px;top:50px;display:flex;align-items:center;gap:6px}
+.lbl{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-right:4px}
+.chip{font:700 11.5px var(--body);border:1.5px solid var(--blue);background:var(--bg);color:var(--blue);border-radius:999px;padding:5px 10px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.chip.net{border-color:var(--amber);color:var(--amber)}
+.chip:hover,.chip.act{background:var(--blue);color:var(--on-accent)}
+.chip.net:hover,.chip.net.act{background:var(--amber);color:var(--on-accent)}
+.chip.ghost{border-color:var(--line);color:var(--muted)}
+.chip.ghost:hover{background:var(--surface);color:var(--ink)}
+.chip:focus-visible,.seg button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.toggles{position:absolute;right:36px;top:10px;display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--surface)}
+.seg button{font:800 10.5px var(--body);letter-spacing:.06em;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:4px 9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fs{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.fs:hover{border-color:var(--blue);color:var(--blue)}
+.fs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.wires{position:absolute;left:0;top:0;width:1280px;height:720px}
+.b1{fill:var(--band1);stroke:var(--band1-line);stroke-width:1.2;stroke-dasharray:6 5}
+.b2{fill:var(--band2);stroke:var(--band2-line);stroke-width:1.2;stroke-dasharray:6 5}
+.b3{fill:var(--band3);stroke:var(--band3-line);stroke-width:1.2;stroke-dasharray:6 5}
+.mk-g,.mk-a,.mk-r{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mk-g{stroke:var(--wire)} .mk-a{stroke:var(--amber)} .mk-r{stroke:var(--red)}
+.wire{stroke:var(--wire);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s,opacity .3s}
+.wire.net{stroke:var(--amber);stroke-dasharray:4 4}
+.wire.alt{stroke-dasharray:4 4}
+.wire.on{stroke:var(--red);stroke-width:2;stroke-dasharray:0}
+.dim .wire:not(.on){opacity:.18}
+.diamond{fill:var(--bg);stroke:var(--blue);stroke-width:1.5;transition:fill .3s,stroke .3s}
+.diamond.on{fill:var(--red-soft);stroke:var(--red)}
+.wlabel{font:700 10px var(--body);fill:var(--muted);letter-spacing:.02em}
+.wlabel.a{fill:var(--amber)}
+.dim .wlabel{opacity:.3}
+.wlabel.hl{fill:var(--red);opacity:1!important}
+.lane{position:absolute;font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.lane em{font-style:normal;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted);margin-left:6px}
+.l1{color:var(--blue);left:44px;top:99px}
+.l2{color:var(--teal);left:44px;top:329px}
+.l3{color:var(--ink);left:44px;top:493px}
+.node{position:absolute;box-sizing:border-box;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:5px 10px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);transition:transform .2s,border-color .3s,background .3s,opacity .3s,box-shadow .3s;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.nb{white-space:nowrap}
+.node .ico{position:absolute;left:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--bg);border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center}
+.node .ico svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.node b{font-family:var(--display);font-size:12.5px;font-weight:700;line-height:1.2}
+.node small{font-size:10.5px;color:var(--muted);line-height:1.25}
+.node.new{background:var(--blue-soft);border-color:var(--blue)}
+.node.gap{border-style:dashed;border-color:var(--amber);background:var(--amber-soft)}
+.node .tag{font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+.node .kpi{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:800;letter-spacing:.1em;padding:1px 6px;border-radius:999px;background:var(--ink);color:var(--bg);white-space:nowrap}
+.node .pr{position:absolute;top:-8px;right:8px;font-size:8.5px;font-weight:800;letter-spacing:.1em;padding:1px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--amber);color:var(--amber);text-transform:uppercase}
+.node:hover{transform:translateY(-2px);box-shadow:0 6px 16px var(--shadow)}
+.node:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.node.sel{box-shadow:0 0 0 3px var(--blue)}
+.node.on{border-color:var(--red);background:var(--red-soft);border-style:solid}
+.dim .node:not(.on){opacity:.32}
+.node.hasico{padding-left:18px}
+.node.dec{background:transparent;border:none;box-shadow:none}
+.node.dec b{font-size:11.5px;padding:0 10px}
+.node.dec:hover{transform:none}
+aside{position:absolute;left:990px;top:92px;width:254px;height:604px;box-sizing:border-box;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:11px;overflow:auto}
+aside .k{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+aside h2{font-family:var(--display);font-size:18px;font-weight:800;margin:0;line-height:1.2}
+aside dl{margin:0;display:flex;flex-direction:column;gap:9px}
+aside dt{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+aside dd{margin:2px 0 0;font-size:12px;line-height:1.45}
+aside ul{margin:3px 0 0;padding-left:17px;font-size:12px;line-height:1.45}
+aside li+li{margin-top:2px}
+.flag{background:var(--amber-soft);color:var(--amber-ink);border:1px dashed var(--amber);border-radius:8px;padding:7px 9px;font-size:11.5px;line-height:1.4}
+.flag b{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.fun{display:flex;flex-direction:column;gap:5px}
+.fun div{display:flex;align-items:center;gap:8px;font-size:12px}
+.fun i{font-style:normal;flex:none;width:21px;height:21px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:10.5px;display:grid;place-items:center}
+.legend{position:absolute;left:40px;bottom:12px;display:flex;gap:16px;font-size:11px;color:var(--muted);align-items:center}
+.sw{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-3px;margin-right:5px;border:1.5px solid var(--line);background:var(--surface)}
+.sw.n{background:var(--blue-soft);border-color:var(--blue)}
+.sw.g{background:var(--amber-soft);border-color:var(--amber);border-style:dashed}
+.sw.p{background:var(--red-soft);border-color:var(--red)}
+.note{position:absolute;right:36px;bottom:12px;font-size:10.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="viewport" id="vp">
+<div class="stage" id="stage">
+ <div class="top">
+  <header>
+    <div class="eyebrow">Novo Nordisk x MetaMed | E-Health Model</div>
+    <h1 data-i="title"></h1>
+  </header>
+  <div class="controls">
+    <span class="lbl" data-i="play"></span>
+    <button class="chip" id="s-a" data-s="a" data-i="sa"></button>
+    <button class="chip" id="s-b" data-s="b" data-i="sb"></button>
+    <button class="chip net" id="s-c" data-s="c" data-i="sc"></button>
+    <button class="chip ghost" id="s-r" data-s="r" data-i="reset"></button>
+  </div>
+  <div class="toggles">
+    <div class="seg" role="group" aria-label="Language"><button data-l="vi">VN</button><button data-l="en">EN</button></div>
+    <button class="fs" id="fs" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div class="seg" role="group" aria-label="Theme"><button data-t="light" data-i="light"></button><button data-t="dark" data-i="dark"></button></div>
+  </div>
+  <div class="narr" id="narr"></div>
+ </div>
+ <div class="flow">
+  <svg class="wires" id="wires" viewBox="0 0 1280 720" aria-hidden="true">
+    <defs>
+      <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk-g" d="M2,1.5L8.5,5L2,8.5"/></marker>
+      <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk-a" d="M2,1.5L8.5,5L2,8.5"/></marker>
+      <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk-r" d="M2,1.5L8.5,5L2,8.5"/></marker>
+    </defs>
+    <rect class="b1" x="30" y="92" width="930" height="218" rx="14"/>
+    <rect class="b2" x="30" y="322" width="930" height="150" rx="14"/>
+    <rect class="b3" x="30" y="488" width="930" height="166" rx="14"/>
+    <polygon id="dia-dec1" class="diamond" points="610,160 668,200 610,240 552,200"/>
+    <polygon id="dia-dec2" class="diamond" points="442,348 492,388 442,428 392,388"/>
+    <text class="wlabel" x="700" y="113" data-i="wFast"></text>
+    <text class="wlabel a" x="470" y="296" data-i="wDrop"></text>
+    <text class="wlabel" x="496" y="381" data-i="wYes"></text>
+    <text class="wlabel a" x="450" y="447" data-i="wNo"></text>
+    <text class="wlabel" x="706" y="461" data-i="wOther"></text>
+    <text class="wlabel a" x="140" y="457" data-i="wPay"></text>
+    <text class="wlabel" id="lbl-loop" x="330" y="640" data-i="wLoop"></text>
+  </svg>
+  <div class="lane l1"><span data-i="l1"></span><em data-i="l1s"></em></div>
+  <div class="lane l2"><span data-i="l2"></span><em data-i="l2s"></em></div>
+  <div class="lane l3"><span data-i="l3"></span><em data-i="l3s"></em></div>
+  <div id="nodes"></div>
+  <aside id="panel" aria-live="polite"></aside>
+ </div>
+ <div class="bot">
+  <div class="legend"><span><i class="sw"></i><span data-i="lg1"></span></span><span><i class="sw n"></i><span data-i="lg2"></span></span><span><i class="sw g"></i><span data-i="lg3"></span></span><span><i class="sw p"></i><span data-i="lg4"></span></span></div>
+  <div class="note" data-i="note"></div>
+ </div>
+</div>
+</div>
+
+<script>
+{
+let lang='vi';
+const T=v=>Array.isArray(v)?v[lang==='vi'?0:1]:v;
+const UI={
+ title:["Patient Journey | Mô hình e-health mới","Patient Journey | New e-health model"],
+ play:"Play journey", reset:["Đặt lại","Reset"], light:["Sáng","Light"], dark:["Tối","Dark"],
+ sa:["Luồng A | Fast track","Lane A | Fast track"], sb:["Luồng B | Bệnh nền","Lane B | Comorbidity"], sc:["Rơi khỏi luồng","Drop-off rescue"],
+ narr:["Bệnh nhân đi từ click tới có thuốc trong tay. Bấm vào từng bước để xem chi tiết, hoặc play một journey.","From click to medication in hand. Click any step for details, or play a journey."],
+ wFast:["Fast track: vào thẳng bác sĩ, không qua CC","Fast track: straight to a doctor, no CC step"],
+ wDrop:["Bỏ giữa chừng | Luồng C","Drop-off | Lane C"],
+ wYes:["Có","Yes"], wNo:["Không kê → CC","No Rx → CC"],
+ wOther:["Tự mua → CC xác nhận, vẫn follow-up","Self-purchase → CC confirms, follow-up continues"],
+ wPay:["Có toa chưa thanh toán → CC nhắc, thanh toán qua link","Rx not paid → CC reminds, pays via link"],
+ wLoop:["Lặp lại mỗi chu kỳ bút | Tác dụng phụ → bác sĩ","Repeats every pen cycle | Side effects → doctor"],
+ l1:["Trước bác sĩ","Before the doctor"], l1s:["Bệnh nhân tự đi trên web","Self-serve on the web"],
+ l2:["Bác sĩ & thuốc","Doctor & medicine"], l2s:["Kê toa → giao 2 giờ","Rx → 2-hour delivery"],
+ l3:["Sau toa","After the prescription"], l3s:["Giữ bệnh nhân điều trị","Keep patients on treatment"],
+ lg1:["Đang có","Existing"], lg2:["Bước mới","New step"], lg3:["CC | Call center giữ bệnh nhân trong luồng","CC | Call center keeps patients in the flow"], lg4:["Journey đang play","Journey playing"],
+ note:["Draft sau meeting Novo 11/12 | Mục gắn (đề xuất) chưa chốt","Draft after the 11/12 Novo meeting | Items marked (proposed) are not final"],
+ confirm:["Cần chốt","To decide"], prop:["Đề xuất","Proposed"]
+};
+const N={
+ s1:{x:52,y:124,w:140,h:44,ico:"web",t:"Hub Novo",s:["Giảm cân sống khỏe","Giảm cân sống khỏe"],
+   d:[[["Vai trò","Role"],["Upper funnel của Novo (đã revamp, có BMI scan, đo vòng eo). MetaMed nhận traffic, không chạy media trùng tệp.","Novo's upper funnel (revamped, with BMI scan and waist measurement). MetaMed takes the traffic, no overlapping media."]],
+      [["Đi đâu","Goes to"],["Weight management hub, mang theo BMI đã đo để điền sẵn.","Weight management hub, carrying the measured BMI to prefill."]]]},
+ s2:{x:52,y:178,w:140,h:44,ico:"phone",t:"In-app YouMed",s:"Banner | Notification",
+   d:[[["Nhắm tới","Targets"],["User có BMI từ 25 trong hồ sơ | Nữ đã khám sản phụ khoa, sau sinh","Users with BMI 25+ in their profile | Women after OB/GYN visits, postpartum"]],
+      [["Đi đâu","Goes to"],["Cùng weight management hub, profile app điền sẵn thông tin.","Same weight management hub, prefilled from the app profile."]]]},
+ s3:{x:52,y:232,w:140,h:44,ico:"social",t:"Social | Google",s:"Fanpage | News",
+   d:[[["Kênh","Channels"],["Fanpage, website, bài YouMed News về giảm cân, nội tiết","Fanpage, website, YouMed News articles on weight loss and endocrinology"]],
+      [["Phạm vi","Scope"],["4 key city cho e-consulting, không giới hạn theo quận","4 key cities for e-consulting, no district limits"]]]},
+ h1:{x:218,y:168,w:150,h:64,t:"Weight management hub",s:["Web | Không tải app","Web | No app download"],nw:1,
+   d:[[["Thay đổi","Change"],["Đổi tên từ Obesity hub. Mở cả nhóm thừa cân, không chỉ béo phì.","Renamed from Obesity hub. Covers overweight as well as obesity."]],
+      [["Vì sao","Why"],["Pilot rơi nhiều ở bước tải app. Mọi bước tới lúc có toa chạy trên web.","The pilot lost most users at the app download. Every step up to the prescription runs on the web."]],
+      [["Ưu tiên","Priority"],["E-prescription là CTA chính","E-prescription is the main CTA"]]]},
+ a1:{x:392,y:168,w:138,h:64,t:"Self-assessment",s:["5–7 câu | ~1 phút","5–7 questions | ~1 min"],nw:1,kpi:"Lead",
+   d:[[["Câu hỏi","Questions"],["<ul><li>Tên, số điện thoại (câu đầu)</li><li>Chiều cao, cân nặng → BMI</li><li>Đã thử giảm cân, vì sao chưa thành công</li><li>Có muốn điều trị bằng thuốc</li><li>Bệnh nền | Chống chỉ định (Medical chốt)</li><li>Muốn gặp bác sĩ ngay | Tìm hiểu thêm</li></ul>","<ul><li>Name, phone (first question)</li><li>Height, weight → BMI</li><li>Past attempts and why they failed</li><li>Wants medication treatment</li><li>Comorbidities | Contraindications (set by Medical)</li><li>See a doctor now | Learn more</li></ul>"]],
+      [["Dữ liệu","Data"],["Lưu vào hồ sơ bệnh nhân, bác sĩ không hỏi lại.","Saved to the patient record so the doctor doesn't ask again."]]],
+   f:["Novo hỏi vì sao CC phải hỏi lại. Assessment chạy trên hệ thống thay cho bước CC.","Novo asked why the CC re-asks. The assessment runs in the system instead of a CC step."]},
+ dec1:{x:552,y:158,w:116,h:84,t:["Phân luồng","Routing"],dec:1,
+   d:[[["Ai quyết định","Who decides"],["Hệ thống, theo câu trả lời assessment","The system, from the assessment answers"]],
+      [["2 persona","2 personas"],["Medical condition chủ yếu vào luồng B | Appearance seeker vào luồng A hoặc C","Medical condition mostly to lane B | Appearance seeker to lane A or C"]]]},
+ rA:{x:700,y:120,ns:1,w:170,h:48,t:["Luồng A | Fast track","Lane A | Fast track"],s:["Muốn thuốc, không bệnh nền","Wants Rx, no comorbidity"],nw:1,
+   d:[[["Điều kiện","Criteria"],["Muốn dùng thuốc, BMI đủ tiêu chí, không bệnh nền phức tạp, không chống chỉ định","Wants medication, eligible BMI, no complex comorbidity, no contraindication"]],
+      [["Đi đâu","Goes to"],["Chọn slot video call với nhóm 10 bác sĩ telemed ngay trên trang, hoặc vào bác sĩ đang trực. Không chờ CC gọi lại.","Picks a video-call slot with the 10 telemed doctors on the page, or joins the doctor on duty. No waiting for a CC call."]]],
+   f:["Theo feedback Novo 11/12. Nội bộ (Account) chưa chốt bỏ hẳn CC ở fast track.","Based on Novo's 11/12 feedback. Internally (Account) not yet final to drop the CC from the fast track."]},
+ rB:{x:700,y:176,ns:1,w:170,h:48,t:["Luồng B | Bệnh nền","Lane B | Comorbidity"],s:["Tiểu đường | Tim mạch…","Diabetes | Cardio…"],
+   d:[[["Điều kiện","Criteria"],["Tiểu đường, tăng huyết áp, tim mạch, IVF…","Diabetes, hypertension, cardiovascular, IVF…"]],
+      [["Đi đâu","Goes to"],["Book bác sĩ chuyên khoa sẵn có trên YouMed (nội tiết, tim mạch)","Books an existing YouMed specialist (endocrinology, cardiology)"]]]},
+ rC:{x:700,y:232,ns:1,w:170,h:48,t:["Luồng C | Chưa sẵn sàng","Lane C | Not ready"],s:["Nội dung | ZNS","Content | ZNS"],
+   d:[[["Điều kiện","Criteria"],["Chỉ tìm hiểu, chưa muốn dùng thuốc, hoặc BMI chưa thừa cân","Just browsing, not ready for medication, or BMI below overweight"]],
+      [["Đi đâu","Goes to"],["Nhận nội dung, ZNS. CC nurture và mời quay lại khi sẵn sàng.","Gets content and ZNS. The CC nurtures and invites them back when ready."]]]},
+ cc:{x:52,y:356,w:140,h:64,t:"CC | Call center",s:["Gọi lại trong 2 giờ","Calls back within 2h"],gap:1,
+   d:[[["Vai trò mới","New role"],["Không còn là cổng đầu tiên của luồng A. CC giữ bệnh nhân khi rơi khỏi luồng.","No longer the first gate of lane A. The CC catches patients who drop out of the flow."]],
+      [["Khi nào vào","Triggers"],["<ul><li>Bỏ giữa assessment → gọi trong 2 giờ</li><li>Đã chọn slot nhưng không vào call → nhắc trước 30 phút, đổi slot</li><li>Không nghe máy → gọi lại tối đa 3 lần trong 48 giờ + ZNS</li><li>Có toa chưa thanh toán → nhắc sau 2 giờ, 24 giờ</li></ul>","<ul><li>Left the assessment → call within 2h</li><li>Booked but missed the call → reminder 30 min before, reschedule</li><li>No answer → up to 3 calls in 48h + ZNS</li><li>Rx not paid → reminders at 2h and 24h</li></ul>"]],
+      [["Call center","Call center"],["Inbound cho người muốn nói chuyện ngay | Outbound gọi lại lead rơi","Inbound for people who want to talk now | Outbound to dropped leads"]]],
+   f:["Điểm khác biệt có người thật so với các đối tác eHealth khác. Nhịp gọi lại là (đề xuất).","The human touch that sets us apart from other eHealth partners. Call-back timings are proposed."]},
+ v1:{x:228,y:356,w:140,h:64,t:["Video call bác sĩ","Doctor video call"],s:["Lần 1 | 15–20 phút","Visit 1 | 15–20 min"],nw:1,kpi:"Consult",pr:1,
+   d:[[["Ai","Who"],["10 bác sĩ telemed dưới phòng khám đối tác (A) | Bác sĩ chuyên khoa YouMed (B)","10 telemed doctors under partner clinics (A) | YouMed specialists (B)"]],
+      [["Bác sĩ làm gì","Doctor"],["Xem assessment có sẵn, khám sàng lọc, giải thích thuốc cùng lifestyle, kê toa nếu phù hợp","Reviews the assessment, screens, explains medication with lifestyle, prescribes if suitable"]],
+      [["Lịch trực","Shifts"],["Sáng | Chiều | Tối theo giờ cao điểm từ data pilot; giờ cao điểm luôn có bác sĩ","Morning | Afternoon | Evening by pilot peak hours; a doctor always on at peak"]]],
+   f:["Thời lượng và lịch trực là (đề xuất). Medical chốt protocol và kịch bản tư vấn.","Duration and shifts are proposed. Medical to finalise the protocol and script."]},
+ dec2:{x:392,y:346,w:100,h:84,t:["Kê toa?","Prescribe?"],dec:1,
+   d:[[["Ai quyết định","Who decides"],["Bác sĩ. CC không tư vấn thuốc.","The doctor. The CC never advises on medication."]],
+      [["Khi nào không kê (đề xuất)","When no Rx (proposed)"],["<ul><li>Khám ra chống chỉ định hoặc BMI chưa đủ tiêu chí dùng thuốc</li><li>Bệnh nền chưa kiểm soát, cần xét nghiệm hoặc chuyên khoa trước</li><li>Bệnh nhân chưa muốn dùng thuốc, chọn thay đổi lifestyle trước</li></ul>","<ul><li>Screening finds a contraindication, or BMI below the medication threshold</li><li>Uncontrolled comorbidity needs tests or a specialist first</li><li>The patient prefers to start with lifestyle changes</li></ul>"]],
+      [["Sau đó","Then"],["Bác sĩ ghi lý do vào hồ sơ. CC nurture (nội dung, lifestyle) hoặc book chuyên khoa, xét nghiệm, rồi đưa lại bác sĩ khi đủ điều kiện. Medical review hằng tuần các ca đủ tiêu chí mà không được kê.","The doctor logs the reason. The CC nurtures (content, lifestyle) or books a specialist or tests, then brings the patient back when eligible. Medical reviews eligible no-Rx cases weekly."]]],
+   f:["Buổi họp 11/12 chưa định nghĩa các trường hợp này. Medical chốt trong protocol.","Not defined in the 11/12 meeting. Medical to set them in the protocol."]},
+ p1:{x:520,y:356,w:130,h:64,t:"E-prescription",s:["Mã toa | Gửi Zalo, app","Rx code | Sent via Zalo, app"],nw:1,kpi:["Toa","Rx"],
+   d:[[["Nguồn","Source"],["Toa xuất từ Doctor Workspace, có mã toa","Issued from Doctor Workspace with an Rx code"]],
+      [["Gửi","Delivery"],["Qua app, Zalo hoặc link SMS","Via app, Zalo or SMS link"]],
+      [["Tracking","Tracking"],["Mã toa ghi trạng thái Đã kê → Đã thanh toán → Đã giao, để báo cáo toa → mua cho Novo","The code tracks Issued → Paid → Delivered, to report Rx → purchase to Novo"]]],
+   f:["Phí tư vấn: thanh toán trước khi vào call hay gộp vào đơn thuốc.","Consultation fee: paid before the call or bundled into the medication order."]},
+ ph1:{x:690,y:344,w:170,h:44,t:["Nhà thuốc vệ tinh","Satellite pharmacy"],s:["Thanh toán online | Giao 2h","Pay online | 2h delivery"],nw:1,kpi:["Mua","Purchase"],
+   d:[[["TP.HCM","Ho Chi Minh City"],["Nhà thuốc vệ tinh giao trong khoảng 2 giờ, có túi đá giữ lạnh. Hướng dẫn tiêm mũi đầu khi giao.","Satellite pharmacy delivers in about 2 hours with cold packs, and shows how to inject the first dose."]],
+      [["4 key city","4 key cities"],["Chuỗi nhà thuốc đối tác (An Khang…) hoặc giao liên tỉnh có giữ lạnh","Partner pharmacy chains (An Khang…) or cold-chain intercity delivery"]]],
+   f:["Platform kiểm tra năng lực giao ngoài TP.HCM | Số bút nếu đi qua chuỗi (20.000 bút?).","Platform to check delivery outside HCMC | Pen volume through a chain (20,000 pens?)."]},
+ ph2:{x:690,y:400,w:170,h:44,t:["Nhà thuốc khác","Other pharmacy"],s:["Mua bằng toa hợp lệ","Buys with a valid Rx"],
+   d:[[["Khi nào","When"],["Bệnh nhân muốn tự mua, ví dụ ở Long Châu","The patient prefers to buy elsewhere, e.g. Long Châu"]],
+      [["Lưu ý","Note"],["Toa vẫn hợp lệ, nhưng khó tracking mua. Team ưu tiên hướng về nhà thuốc vệ tinh giao 2 giờ.","The Rx stays valid but the purchase is harder to track. The team steers patients to 2-hour satellite delivery."]],
+      [["Sau đó","Then"],["Vẫn vào CC follow-up. CC hỏi xác nhận đã mua (ảnh hộp thuốc hoặc hóa đơn) để ghi nhận toa → mua (đề xuất).","Still goes to CC follow-up. The CC asks for proof of purchase (photo of the pack or receipt) to log Rx → purchase (proposed)."]]]},
+ f1:{x:52,y:522,w:140,h:64,t:"CC follow-up",s:["Ngày 2–3 sau mũi đầu","Day 2–3 after dose 1"],nw:1,pr:1,
+   d:[[["CC hỏi","CC checks"],["Tác dụng phụ | Cách tiêm | Động lực","Side effects | Injection technique | Motivation"]],
+      [["Chuyển bác sĩ","Escalate"],["Vấn đề chuyên môn (tác dụng phụ, chỉnh liều) chuyển bác sĩ xử lý","Clinical issues (side effects, dose changes) go to the doctor"]]]},
+ f2:{x:228,y:522,w:140,h:64,t:["Nhắc tái khám","Revisit reminder"],s:["Trước khi hết bút ~5 ngày","~5 days before the pen ends"],nw:1,pr:1,
+   d:[[["CC làm","CC does"],["Nhắc và book sẵn lần 2 với cùng bác sĩ","Reminds and pre-books visit 2 with the same doctor"]],
+      [["Nếu không quay lại","If they don't return"],["Gọi lại, hỏi lý do (giá, tác dụng phụ, mua nơi khác)","Calls back and asks why (price, side effects, bought elsewhere)"]]]},
+ v2:{x:404,y:522,w:140,h:64,t:["Tái khám lần 2+","Visit 2+"],s:["5–10 phút | Chỉnh liều","5–10 min | Titration"],nw:1,kpi:"Re-consult",pr:1,
+   d:[[["Bác sĩ làm gì","Doctor"],["Kiểm tra cân nặng, tác dụng phụ, tăng liều, kê toa tiếp","Checks weight and side effects, titrates, renews the Rx"]],
+      [["Vì sao ngắn","Why shorter"],["Novo hỏi lần 2 có thể ~5 phút ra toa không. Ngắn hơn thì mỗi bác sĩ nhận được nhiều ca hơn.","Novo asked if visit 2 can take ~5 minutes. Shorter visits let each doctor see more patients."]]]},
+ r1:{x:580,y:522,w:130,h:64,t:"Refill",s:["Toa mới → Nhà thuốc","New Rx → Pharmacy"],kpi:["Tái mua","Repurchase"],
+   d:[[["Luồng","Flow"],["Toa mới gửi qua Zalo, app → thanh toán online → nhà thuốc vệ tinh giao","New Rx via Zalo, app → online payment → satellite delivery"]],
+      [["Đo","Measure"],["Tỷ lệ tái mua tháng 2 | Tháng 3","Repurchase rate in month 2 | Month 3"]]]},
+ o1:{x:746,y:522,w:150,h:64,t:["Duy trì điều trị","Stays on treatment"],s:["Adherence 3 tháng","3-month adherence"],nw:1,kpi:["KPI chính","Main KPI"],
+   d:[[["Định nghĩa","Definition"],["Bệnh nhân duy trì thuốc qua nhiều chu kỳ bút","The patient stays on medication across pen cycles"]],
+      [["Khung tính","Volume logic"],["2.000 bút/năm ÷ 12 ÷ 10 bác sĩ ≈ 16–17 bút/bác sĩ/tháng ≈ 8 bệnh nhân mới/bác sĩ/tháng (2 bút/bệnh nhân)","2,000 pens/yr ÷ 12 ÷ 10 doctors ≈ 16–17 pens/doctor/month ≈ 8 new patients/doctor/month (2 pens each)"]],
+      [["Mốc 20.000 bút","20,000-pen mark"],["≈ 830 bệnh nhân mới/tháng: cần thêm bác sĩ theo đợt, kênh chuỗi nhà thuốc và retention tốt hơn","≈ 830 new patients/month: more doctors in waves, pharmacy chains and better retention"]]]}
+};
+const E=[
+ ["s1","h1",[[192,146],[206,146],[206,200],[218,200]]],
+ ["s2","h1",[[192,200],[218,200]]],
+ ["s3","h1",[[192,254],[206,254],[206,200],[218,200]]],
+ ["h1","a1",[[368,200],[392,200]]],
+ ["a1","dec1",[[530,200],[552,200]]],
+ ["dec1","rA",[[668,200],[684,200],[684,144],[700,144]]],
+ ["dec1","rB",[[668,200],[700,200]]],
+ ["dec1","rC",[[668,200],[684,200],[684,256],[700,256]]],
+ ["rA","v1",[[870,144],[910,144],[910,336],[298,336],[298,356]]],
+ ["rB","v1",[[870,200],[910,200],[910,336],[298,336],[298,356]]],
+ ["rC","cc",[[785,280],[785,302],[122,302],[122,356]],"net"],
+ ["a1","cc",[[460,232],[460,302],[122,302],[122,356]],"net"],
+ ["cc","v1",[[192,388],[228,388]]],
+ ["v1","dec2",[[368,388],[392,388]]],
+ ["dec2","p1",[[492,388],[520,388]]],
+ ["dec2","cc",[[442,428],[442,462],[122,462],[122,420]],"net"],
+ ["p1","ph1",[[650,388],[670,388],[670,366],[690,366]]],
+ ["p1","ph2",[[650,388],[670,388],[670,422],[690,422]]],
+ ["p1","cc",[[585,420],[585,462],[122,462],[122,420]],"net"],
+ ["ph1","f1",[[860,366],[910,366],[910,482],[122,482],[122,522]]],
+ ["ph2","f1",[[860,422],[930,422],[930,482],[122,482],[122,522]],"alt"],
+ ["f1","f2",[[192,554],[228,554]]],
+ ["f2","v2",[[368,554],[404,554]]],
+ ["v2","r1",[[544,554],[580,554]]],
+ ["r1","o1",[[710,554],[746,554]]],
+ ["o1","f2",[[821,586],[821,622],[298,622],[298,586]],"alt"]
+];
+const S={
+ a:{p:[["s1","s2","s3"],"h1","a1","dec1","rA","v1","dec2","p1","ph1","f1","f2","v2","r1","o1",{n:["f2"],from:["o1"],loop:1}],
+    n:["<strong>Luồng A | Fast track:</strong> Hub Novo | In-app | Social → Weight management hub → Assessment → Video call bác sĩ (không qua CC) → E-prescription → Nhà thuốc vệ tinh giao 2h → Follow-up → Tái khám → Refill","<strong>Lane A | Fast track:</strong> Novo hub | In-app | Social → Weight management hub → Assessment → Doctor video call (no CC) → E-prescription → 2h satellite delivery → Follow-up → Revisit → Refill"]},
+ b:{p:[["s1","s2","s3"],"h1","a1","dec1","rB","v1","dec2","p1","ph2","f1","f2","v2","r1","o1"],
+    n:["<strong>Luồng B | Bệnh nền:</strong> Hub Novo | In-app | Social → Weight management hub → Assessment → Bác sĩ chuyên khoa YouMed → E-prescription → Tự mua ở nhà thuốc khác → CC xác nhận, follow-up → Tái khám → Refill","<strong>Lane B | Comorbidity:</strong> Novo hub | In-app | Social → Weight management hub → Assessment → YouMed specialist → E-prescription → Buys at another pharmacy → CC confirms, follow-up → Revisit → Refill"]},
+ c:{p:["s3","h1","a1",{n:["cc"],from:["a1"]},"v1","dec2","p1",{n:["cc"],from:["p1"]},{n:["ph1"],from:["p1"]},"f1"],
+    n:["<strong>Rơi khỏi luồng:</strong> Bỏ giữa assessment → CC gọi trong 2 giờ, book slot → Video call → Có toa chưa thanh toán → CC nhắc → Nhà thuốc giao → Follow-up","<strong>Drop-off rescue:</strong> Leaves the assessment → CC calls within 2h, books a slot → Video call → Rx not paid → CC reminds → Pharmacy delivers → Follow-up"]}
+};
+const SVGNS='http://www.w3.org/2000/svg';
+const wires=document.getElementById('wires'),nodes=document.getElementById('nodes'),panel=document.getElementById('panel'),stage=document.getElementById('stage'),narr=document.getElementById('narr');
+function rpath(P,R=8){let d='M'+P[0][0]+','+P[0][1];for(let i=1;i<P.length-1;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],[x2,y2]=P[i+1];const r=Math.min(R,Math.hypot(x1-x0,y1-y0)/2,Math.hypot(x2-x1,y2-y1)/2);const ax=x1-Math.sign(x1-x0)*r,ay=y1-Math.sign(y1-y0)*r,bx=x1+Math.sign(x2-x1)*r,by=y1+Math.sign(y2-y1)*r;d+=' L'+ax+','+ay+' Q'+x1+','+y1+' '+bx+','+by}const L=P[P.length-1];return d+' L'+L[0]+','+L[1]}
+const firstDia=document.getElementById('dia-dec1');
+E.forEach(e=>{const l=document.createElementNS(SVGNS,'path');
+ l.setAttribute('d',rpath(e[2]));l.setAttribute('class','wire'+(e[3]?' '+e[3]:''));
+ l.dataset.def=e[3]==='net'?'aa':'ag';l.setAttribute('marker-end','url(#'+l.dataset.def+')');l.id='w-'+e[0]+'-'+e[1];
+ wires.insertBefore(l,firstDia)});
+for(const id in N){const n=N[id],b=document.createElement('button');
+ b.className='node'+(n.nw?' new':'')+(n.gap?' gap':'')+(n.dec?' dec':'')+(n.ico?' hasico':'');b.id='n-'+id;
+ Object.assign(b.style,{left:n.x+'px',top:n.y+'px',width:n.w+'px',height:n.h+'px'});
+ b.onclick=()=>show(id);nodes.appendChild(b)}
+const ICO={phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/>',social:'<path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19c1 0 1.8.9 1.6 1.9l-1.3 6.5c-.2.9-1 1.6-2 1.6H7"/>',web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>'};
+const seg=x=>{const a=String(x).split(' | ');if(a.length<2)return a[0];return a.map((p,i)=>'<span class="nb">'+p+(i<a.length-1?' |':'')+'</span>').join(' ')};
+function renderNodes(){for(const id in N){const n=N[id],b=document.getElementById('n-'+id);
+ b.innerHTML=(n.dec?'<span class="tag">Decision</span>':'')+(n.ico?'<span class="ico"><svg viewBox="0 0 24 24">'+ICO[n.ico]+'</svg></span>':'')+'<b'+(n.ns?' class="nb"':'')+'>'+(n.dec||n.ns?T(n.t):seg(T(n.t)))+'</b>'+(n.s?'<small>'+seg(T(n.s))+'</small>':'')
+  +(n.pr?'<span class="pr">'+T(UI.prop)+'</span>':'')+(n.kpi?'<span class="kpi">'+T(n.kpi)+'</span>':'')}}
+function overview(){panel.innerHTML=lang==='vi'
+ ?'<div class="k">Cách đọc</div><h2>Từ click tới có thuốc, không bắt tải app</h2><dl><dd><b>Trước bác sĩ</b>: bệnh nhân tự làm assessment trên web. Luồng A vào thẳng bác sĩ, không chờ CC.</dd><dd><b>Bác sĩ & thuốc</b>: video call, e-prescription có mã toa, nhà thuốc vệ tinh giao trong 2 giờ.</dd><dd><b>Sau toa</b>: CC follow-up, nhắc tái khám, refill theo chu kỳ bút.</dd><dd><b style="color:var(--amber)">Nét đứt vàng</b>: CC | Call center đón bệnh nhân rơi khỏi luồng.</dd></dl><div class="k">Funnel KPI</div><div class="fun"><div><i>1</i>Lead | Hoàn tất assessment</div><div><i>2</i>Consult | Vào video call</div><div><i>3</i>Toa | Được kê toa</div><div><i>4</i>Mua | Thanh toán, nhận thuốc</div><div><i>5</i>Tái mua | Adherence 3 tháng</div></div><div class="flag"><b>Nhãn Đề xuất</b>Thời lượng khám, lịch trực, nhịp gọi lại là giả định nội bộ, cần Medical và Platform chốt.</div>'
+ :'<div class="k">How to read</div><h2>From click to medication, no app download</h2><dl><dd><b>Before the doctor</b>: patients self-assess on the web. Lane A goes straight to a doctor, no CC wait.</dd><dd><b>Doctor & medicine</b>: video call, coded e-prescription, satellite pharmacy delivers within 2 hours.</dd><dd><b>After the Rx</b>: CC follow-up, revisit reminders, refills each pen cycle.</dd><dd><b style="color:var(--amber)">Yellow dashed</b>: CC | Call center catches patients who drop out.</dd></dl><div class="k">KPI funnel</div><div class="fun"><div><i>1</i>Lead | Assessment completed</div><div><i>2</i>Consult | Joined the video call</div><div><i>3</i>Rx | Prescribed</div><div><i>4</i>Purchase | Paid and received</div><div><i>5</i>Repurchase | 3-month adherence</div></div><div class="flag"><b>Proposed tag</b>Visit length, shifts and call-back timings are internal assumptions for Medical and Platform to confirm.</div>'}
+let cur=null,playing=null,timers=[];
+function show(id){cur=id;const n=N[id];document.querySelectorAll('.node.sel').forEach(x=>x.classList.remove('sel'));document.getElementById('n-'+id).classList.add('sel');
+ panel.innerHTML='<div class="k">'+(n.dec?'Decision':'Step')+(n.kpi?' | KPI '+T(n.kpi):'')+'</div><h2>'+T(n.t)+'</h2><dl>'+n.d.map(r=>'<div><dt>'+T(r[0])+'</dt><dd>'+T(r[1])+'</dd></div>').join('')+'</dl>'+(n.f?'<div class="flag"><b>'+T(UI.confirm)+'</b>'+T(n.f)+'</div>':'')}
+function clearRun(){timers.forEach(clearTimeout);timers=[];stage.classList.remove('dim');playing=null;
+ document.querySelectorAll('.on,.hl').forEach(x=>x.classList.remove('on','hl'));
+ document.querySelectorAll('.wire').forEach(l=>l.setAttribute('marker-end','url(#'+l.dataset.def+')'));
+ document.querySelectorAll('.chip').forEach(c=>c.classList.remove('act'))}
+function lightWire(a,b){const w=document.getElementById('w-'+a+'-'+b);if(w){w.classList.add('on');w.setAttribute('marker-end','url(#ar)')}}
+function play(k){clearRun();if(k==='r'){cur=null;document.querySelectorAll('.node.sel').forEach(x=>x.classList.remove('sel'));narr.textContent=T(UI.narr);overview();return}
+ const sc=S[k],step=matchMedia('(prefers-reduced-motion: reduce)').matches?0:600;playing=k;
+ document.getElementById('s-'+k).classList.add('act');stage.classList.add('dim');narr.innerHTML=T(sc.n);
+ const ids=it=>(it&&it.n)?it.n:[].concat(it);
+ sc.p.forEach((it,i)=>timers.push(setTimeout(()=>{
+   const o=(it&&it.n)?it:{n:[].concat(it)};const from=o.from||(i>0?ids(sc.p[i-1]):[]);
+   o.n.forEach(x=>{document.getElementById('n-'+x).classList.add('on');const d=document.getElementById('dia-'+x);if(d)d.classList.add('on');from.forEach(p=>lightWire(p,x))});
+   if(o.loop)document.getElementById('lbl-loop').classList.add('hl');
+   show(o.n[0])},i*step)))}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>play(c.dataset.s));
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function setLang(l){lang=l;document.documentElement.lang=l==='vi'?'vi':'en';
+ document.querySelectorAll('[data-i]').forEach(el=>el.textContent=T(UI[el.dataset.i]));
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ renderNodes();if(cur)show(cur);else overview();
+ narr.innerHTML=playing?T(S[playing].n):T(UI.narr);store('nod012-pj-lang',l)}
+function curTheme(){const a=document.documentElement.dataset.theme;return a||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function syncTheme(){const t=curTheme();document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+function setTheme(t,save){document.documentElement.dataset.theme=t;if(save)store('nod012-theme',t);syncTheme()}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTheme(b.dataset.t,true));
+const st=load('nod012-theme');if(st==='light'||st==='dark')setTheme(st,false);else syncTheme();
+setLang(load('nod012-pj-lang')==='en'?'en':'vi');
+const vp=document.getElementById('vp');
+function fit(){const W=vp.clientWidth,H=vp.clientHeight,sc=Math.min(W/1280,H/720),Ws=W/sc,Hs=H/sc,ox=(Ws-1280)/2,oy=Math.max(0,(Hs-720)/2);
+ Object.assign(stage.style,{width:Ws+'px',height:Hs+'px',transform:'scale('+sc+')'});
+ document.querySelectorAll('.top,.flow,.bot').forEach(el=>el.style.left=ox+'px');document.querySelector('.flow').style.top=oy+'px'}
+const ro=new ResizeObserver(fit);ro.observe(vp);fit();
+const fsb=document.getElementById('fs');
+fsb.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+}
+</script>
+</body></html>
